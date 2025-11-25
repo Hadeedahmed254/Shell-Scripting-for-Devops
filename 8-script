@@ -1,0 +1,20 @@
+#!/bin/bash
+
+#######
+#name:Hadeed Ahmed
+#Date: 11/22/2025
+#This script is to find aws resources like ec2, s3 bucket and lambda funtions
+#######
+#set -x
+#how to see bucket
+aws s3 ls
+
+# to see running ec2 instances
+aws ec2 describe-instances | jq '.Reservations[].Instances[].InstanceId'
+
+#to see running lambda functions
+aws lambda list-functions | jq '.Functions[].FunctionName'
+
+#to see running iam users
+aws iam list-users 
+
